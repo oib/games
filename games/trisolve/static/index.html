@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TriSolve</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="preload" href="/static/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/static/style.css"></noscript>
+  <style>
+    body { visibility: hidden; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🧠 TriSolve</h1>
+
+    <div id="game">
+      <p id="task"></p>
+      <form onsubmit="submitAnswer(); return false;">
+        <input id="answer" type="text" placeholder="Your answer" autocomplete="off" inputmode="numeric" pattern="[0-9]*" />
+        <button type="submit">Submit</button>
+      </form>
+      <p id="score"></p>
+      <p id="feedback"></p>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <a href="https://github.com/oib/trisolve" target="_blank" rel="noopener noreferrer" class="footer-link">
+      <span class="footer-icon">🐙</span>
+      <span class="footer-text">View on GitHub</span>
+    </a>
+    <a href="https://games.orangeicebear.at" target="_blank" rel="noopener noreferrer" class="footer-link">
+      <span class="footer-icon">🎮</span>
+      <span class="footer-text">More Games</span>
+    </a>
+    <a href="https://bubuit.net" target="_blank" rel="noopener noreferrer" class="footer-link">
+      <span class="footer-icon">🌐</span>
+      <span class="footer-text">bubuit.net</span>
+    </a>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
