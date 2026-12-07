@@ -1,6 +1,6 @@
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open('victorytimer-v1').then((cache) => {
+    caches.open('victorytimer-v2').then((cache) => {
       return cache.addAll([
         '/',
         '/index.html',

@@ -234,3 +234,20 @@ footer {
 
 
 
+
+button.secondary {
+  background: transparent;
+  border: 1px solid #6B7280;
+  color: #9CA3AF;
+  font-size: 0.95rem;
+  font-weight: normal;
+  box-shadow: none;
+  max-width: 350px;
+  opacity: 0.8;
+}
+
+button.secondary:hover {
+  border-color: #9CA3AF;
+  color: #E8D5F2;
+  opacity: 1;
+}

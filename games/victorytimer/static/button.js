@@ -28,3 +28,26 @@ export function setupResetButton() {
   });
 }
 
+export function setupFullResetButton() {
+  const btn = document.getElementById("fullResetBtn");
+  const messageEl = document.getElementById("message");
+
+  btn.addEventListener("click", () => {
+    if (!confirm("Wirklich ALLES löschen? Timer und die komplette Vergangenheit werden zurückgesetzt.")) {
+      return;
+    }
+    localStorage.removeItem("victorytimer_start");
+    localStorage.removeItem("victorytimer_history");
+
+    const now = new Date(Math.floor(Date.now() / 1000) * 1000);
+    localStorage.setItem("victorytimer_start", now.toISOString());
+
+    messageEl.innerHTML = "Neustart! 🌱 Alles auf null.";
+    setBreakActiveUntil(Date.now() + 3000);
+
+    loadStatus();
+    updateTimer();
+    drawChart();
+  });
+}
+

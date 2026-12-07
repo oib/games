@@ -1,4 +1,4 @@
-import { setupResetButton } from './button.js';
+import { setupResetButton, setupFullResetButton } from './button.js';
 import { loadStatus, updateTimer } from './timer.js';
 import { drawChart } from './chart.js';
 
@@ -18,6 +18,7 @@ window.addEventListener("DOMContentLoaded", () => {
   setInterval(updateTimer, 1000);
 
   setupResetButton();
+  setupFullResetButton();
   drawChart();
 });
 
