@@ -1,0 +1,20 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+credentials.txt
+
+# IDE / editor
+.snapshots/
+*.bak
+*.bak-*
+
+# node (if any game adds a frontend build later)
+node_modules/
+dist/
