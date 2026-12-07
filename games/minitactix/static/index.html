@@ -1,0 +1,61 @@
+<!-- /var/www/minitactix/static/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiniTactix 4x4</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#667eea">
+  <style>
+    /* Prevent FOUC - Flash Of Unstyled Content */
+    html { visibility: hidden; }
+    html.loaded { visibility: visible; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>MiniTactix 4x4</h1>
+    <div id="start-screen">
+      <p>Challenge the NPC in this tactical 4x4 game!</p>
+      <p>Get 3 symbols in a row to win!</p>
+      <button onclick="startGame(Math.random() > 0.5 ? 'X' : 'O')">🎮 Play Game</button>
+    </div>
+    <p id="info" class="hidden"></p>
+    <div id="board" class="grid hidden"></div>
+    <p id="status"></p>
+    <button id="restart" class="hidden" onclick="restartGame()">🔄 Play Again</button>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-content">
+      <a href="https://github.com/oib/MiniTactix" target="_blank" rel="noopener" class="footer-link">
+        <span class="footer-icon">🐙</span>
+        <span class="footer-text">View on GitHub</span>
+      </a>
+      <a href="https://games.orangeicebear.at" target="_blank" rel="noopener" class="footer-link">
+        <span class="footer-icon">🎮</span>
+        <span class="footer-text">More Games</span>
+      </a>
+      <a href="https://bubuit.net" target="_blank" rel="noopener" class="footer-link">
+        <span class="footer-icon">🌐</span>
+        <span class="footer-text">bubuit.net</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // PWA service worker registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+      })
+    }
+  </script>
+</body>
+</html>
+

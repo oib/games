@@ -1,0 +1,52 @@
+# Bytecode-Dateien
+__pycache__/
+*.py[cod]
+
+# Virtuelle Umgebungen
+.venv/
+venv/
+
+# Betriebssystem-Dateien
+.DS_Store
+Thumbs.db
+
+# Logfiles und Dumps
+*.log
+*.bak
+*.swp
+*.tmp
+
+# IDEs und Editoren
+.vscode/
+.idea/
+.windsurf/
+.snapshots/
+
+# Environment und Config Dateien
+.env
+.env.local
+.env.*.local
+config.json
+*.config
+
+# Node modules (falls verwendet)
+node_modules/
+
+# Build und Dist Ordner
+build/
+dist/
+
+# Temporäre Dateien
+*.temp
+.cache/
+
+# Test coverage
+coverage/
+.nyc_output/
+.coverage
+
+# Pytest
+.pytest_cache/
+
+# MyPy
+.mypy_cache/

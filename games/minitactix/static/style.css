@@ -1,0 +1,233 @@
+/* /var/www/minitactix/static/style.css */
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tile: #0f3460;
+  --bg-tile-hover: #1a5490;
+  --text-primary: #e8e8e8;
+  --text-accent: #ffd700;
+  --border-color: #2a2a4e;
+  --button-bg: #2a2a4e;
+  --button-hover: #3a3a6e;
+  --winner-glow: #4caf50;
+}
+
+body {
+  font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+}
+
+.container {
+  max-width: 960px;
+  width: 100%;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 0;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: var(--text-accent);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  font-size: 2.5em;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+button {
+  padding: 12px 24px;
+  margin: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid var(--border-color);
+  background: var(--button-bg);
+  color: var(--text-primary);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+button:hover {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 90px);
+  grid-gap: 8px;
+  justify-content: center;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+.tile {
+  width: 90px;
+  height: 90px;
+  font-size: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--border-color);
+  background: var(--bg-tile);
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.tile:hover {
+  background: var(--bg-tile-hover);
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+}
+
+.tile:active {
+  transform: scale(0.95);
+}
+
+.hidden {
+  display: none;
+}
+
+#status {
+  font-size: 24px;
+  margin-top: 20px;
+  font-weight: bold;
+  color: var(--text-accent);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  min-height: 30px;
+}
+
+#info {
+  font-size: 18px;
+  margin: 15px 0;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+#symbol-chooser {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px 0;
+}
+
+#start-screen {
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 20px;
+  margin: 20px 0;
+  animation: fadeIn 0.5s ease-in;
+}
+
+#start-screen p {
+  font-size: 18px;
+  margin: 15px 0;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer Styles */
+.footer {
+  position: relative;
+  width: 100vw;
+  padding: 20px 0;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 2px solid #B19CD9;
+  backdrop-filter: blur(10px);
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  padding: 15px;
+  text-decoration: none;
+  color: #E8D5F2;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.footer-icon {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  transition: transform 0.3s ease;
+}
+
+.footer-text {
+  font-size: 0.9rem;
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+.footer-link:hover {
+  color: #FFD700;
+  background: rgba(255, 215, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+.footer-link:hover .footer-icon {
+  transform: scale(1.1);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .footer-content {
+    gap: 20px;
+  }
+  
+  .footer-icon {
+    font-size: 1.5rem;
+  }
+  
+  .footer-text {
+    font-size: 0.8rem;
+  }
+  
+  .footer-link {
+    padding: 10px;
+    min-height: 70px;
+  }
+}
+
