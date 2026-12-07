@@ -32,22 +32,12 @@ async def root_html():
 @app.get("/api/status")
 async def api_status():
     """Check API configuration status"""
-    # Debug: Check current working directory
-    import os
-    cwd = os.getcwd()
-    env_file_exists = os.path.exists(".env")
-    env_file_path = os.path.abspath(".env") if env_file_exists else "Not found"
-    
     return JSONResponse({
-        "cwd": cwd,
-        "env_file_exists": env_file_exists,
-        "env_file_path": env_file_path,
         "api_configured": settings.is_configured,
         "api_url": settings.openwebui_api_url,
         "api_key_set": bool(settings.openwebui_api_key),
         "api_model": settings.openwebui_model,
         "env_loaded": bool(os.getenv("OPENWEBUI_API_KEY")),
-        "raw_env_key": os.getenv("OPENWEBUI_API_KEY", "NOT_FOUND")
     })
 
 @app.get("/api/test-connection")
