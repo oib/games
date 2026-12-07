@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 MindVault 🔐</title>
+  <style>
+    /* Critical CSS to prevent flash */
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #E8E8E8;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+    .container {
+      background-color: #2C3E50;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 360px;
+      border: 2px solid #3498DB;
+      visibility: hidden;
+    }
+    .loaded {
+      visibility: visible;
+    }
+    .footer {
+      width: 100vw;
+      padding: 20px 0;
+      background-color: rgba(0, 0, 0, 0.3);
+      border-top: 2px solid #B19CD9;
+    }
+  </style>
+  <link rel="stylesheet" href="style-dark.css" id="theme-style" media="print" onload="this.media='all'; document.getElementById('theme-style').onload=null; document.querySelector('.container').classList.add('loaded')">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <div class="main-wrapper">
+    <div class="container">
+      <h1>🧠 MindVault 🔐</h1>
+
+      <div id="progress-info">📈 Round: <span id="round">1</span></div>
+
+    <input
+      type="text"
+      id="field1"
+      name="field1"
+      placeholder="👤"
+      maxlength="1"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="none"
+      spellcheck="false"
+      tabindex="1"
+    >
+
+    <input
+      type="text"
+      id="field2"
+      name="field2"
+      placeholder="🔑"
+      maxlength="1"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="none"
+      spellcheck="false"
+      tabindex="2"
+    >
+
+    <div id="feedback"></div>
+    <div id="countdown"></div>
+
+    <!-- Main action buttons -->
+    <button id="submit-btn" tabindex="3">🚀 Submit Credentials</button>
+    <div class="button-row">
+      <button id="help-btn" tabindex="4">❓ Help</button>
+      <button id="new-game-btn" tabindex="5">🔄 New Game</button>
+    </div>
+
+    <div id="leaderboard">
+      <h3>🏆 Top 10 Scores</h3>
+      <ol id="score-list"></ol>
+    </div>
+    <button id="clear-scores-btn" tabindex="6">🗑️ Clear Scores</button>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="footer-content">
+      <a href="https://github.com/oib/MindVault" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <span class="footer-icon">🐙</span>
+        <span class="footer-text">View on GitHub</span>
+      </a>
+      <a href="https://games.orangeicebear.at" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <span class="footer-icon">🎮</span>
+        <span class="footer-text">More Games</span>
+      </a>
+      <a href="https://bubuit.net" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <span class="footer-icon">🌐</span>
+        <span class="footer-text">bubuit.net</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="close-modal">&times;</span>
+      <h2>❓ How to Play MindVault 🧠🔐</h2>
+      <p>
+        1. Enter a username and password with the exact number of letters shown.<br>
+        2. Click or press Enter on <strong>Submit Credentials</strong>.<br>
+        3. Wait the specified time, then re-enter those same credentials to log in.<br>
+        4. If successful 🎉, the next round adds +1 letter & +1 second wait.<br>
+        5. Keep going to achieve the highest round possible! 📈✨<br><br>
+        ⚡ <em>Press ESC to close this window any time.</em>
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Fallback to show content if CSS takes too long
+    setTimeout(() => {
+      const container = document.querySelector('.container');
+      if (container && !container.classList.contains('loaded')) {
+        container.classList.add('loaded');
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+

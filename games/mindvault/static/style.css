@@ -1,0 +1,353 @@
+/* --- Global Styling --- */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #ECF0F1;
+    color: #34495E;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.container {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 380px;
+}
+
+/* --- Input Fields --- */
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid #4A90E2;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+input:focus {
+    border-color: #F39C12;
+}
+
+input:disabled {
+    background-color: #F8F9FA !important;
+    border-color: #CED4DA !important;
+    color: #6C757D !important;
+    cursor: not-allowed !important;
+    opacity: 0.6;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+input:not(:disabled) {
+    user-select: text;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+}
+
+/* --- Buttons --- */
+button {
+    background-color: #4A90E2;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: inline-block;
+}
+
+button:hover {
+    background-color: #357ABD;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Submit button on its own row */
+#submit-btn {
+    display: block;
+    width: 90%;
+    margin: 20px auto 15px auto;
+    font-size: 18px;
+    padding: 15px;
+}
+
+/* Other buttons in a row */
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Help Button */
+#help-btn {
+    background-color: #F39C12;
+    margin-left: 8px;
+}
+
+#help-btn:hover {
+    background-color: #D68910;
+}
+
+/* New Game Button */
+#new-game-btn {
+    background-color: #27AE60;
+}
+
+#new-game-btn:hover {
+    background-color: #229954;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    background-color: #6C757D;
+}
+
+#theme-toggle:hover {
+    background-color: #5A6268;
+}
+
+/* Clear Scores Button */
+#clear-scores-btn {
+    background-color: #E74C3C;
+    font-size: 14px;
+    padding: 8px 15px;
+    margin: 15px auto 0 auto;
+    display: block;
+    width: 90%;
+}
+
+#clear-scores-btn:hover {
+    background-color: #C0392B;
+}
+
+/* --- Feedback and Countdown --- */
+#feedback {
+    margin: 20px 0;
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #F8F9FA;
+    border-radius: 8px;
+    padding: 15px;
+    border: 2px solid #E9ECEF;
+    white-space: pre-line;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.success { 
+    color: #2ECC71;
+    text-shadow: 0 1px 2px rgba(46, 204, 113, 0.3);
+}
+
+.failure { 
+    color: #E74C3C;
+    text-shadow: 0 1px 2px rgba(231, 76, 60, 0.3);
+}
+
+.highlight { 
+    color: #F39C12;
+    text-shadow: 0 1px 2px rgba(243, 156, 18, 0.3);
+}
+
+#countdown {
+    margin: 15px 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: #E74C3C;
+    text-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- Leaderboard --- */
+#leaderboard {
+    margin-top: 20px;
+    background-color: #F7F9FA;
+    border-radius: 6px;
+    padding: 10px;
+    text-align: left;
+}
+
+#leaderboard h3 {
+    color: #F39C12;
+    text-align: center;
+}
+
+#score-list {
+    padding-left: 20px;
+}
+
+#score-list li {
+    margin: 4px 0;
+    color: #34495E;
+}
+
+/* --- Help Modal --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(52, 73, 94, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-content {
+    display: inline-block;      /* Helps size to content */
+    width: auto;               /* Let content define base width */
+    min-width: 400px;          /* Ensure it's not too narrow */
+    max-width: 80%;            /* Let it scale but keep within viewport */
+    white-space: normal;       /* Allows normal line wrapping */
+    word-wrap: break-word;     /* Avoid extremely long unbroken lines */
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+#close-modal {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    color: #34495E;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Footer --- */
+.footer {
+    width: 100vw;
+    padding: 20px 0;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-top: 2px solid #B19CD9;
+    backdrop-filter: blur(10px);
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 12px;
+    min-height: 80px;
+    justify-content: center;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.footer-link:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+}
+
+.footer-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #4A90E2;
+}
+
+.footer-link:hover .footer-text {
+    color: #F39C12;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .footer-content {
+        gap: 20px;
+    }
+    
+    .footer-icon {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+    }
+    
+    .footer-text {
+        font-size: 0.8rem;
+    }
+    
+    .footer-link {
+        padding: 12px 15px;
+        min-height: 70px;
+    }
+    
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+    
+    .modal-content {
+        min-width: 90%;
+        padding: 20px;
+    }
+}
+
