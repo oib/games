@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ByThePowerOfMemory</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body>
+  <div class="container">
+    <h1>ByThePowerOfMemory</h1>
+
+    <div id="game-area"></div>
+
+    <div class="button-bar">
+      <button id="position-btn" >Position</button>
+      <button id="color-btn" >Color</button>
+      <button id="shape-btn" >Symbol</button>
+      <button id="number-btn" >Number</button>
+    </div>
+    <div class="button-bar">  
+      <button id="start-btn">Start / Restart</button>
+      <button id="help-btn">❓ Help</button>
+      <button id="stats-btn">📊 Stats</button>
+      <button id="voice-btn" aria-label="Toggle voice output">🔊 Voice</button>
+    </div>
+
+    <div id="scoreboard">
+      <p>✅ Correct: <span id="score-correct">0</span></p>
+      <p>❌ Wrong: <span id="score-wrong">0</span></p>
+      <p><span class="net-icon" aria-label="Net score" title="Net score">🎯</span> Net: <span id="score-net">0</span></p>
+    </div>
+
+    <div id="ratio-bar" aria-label="Correct vs Wrong ratio" title="Correct vs Wrong">
+      <div class="correct" role="presentation"></div>
+      <div class="wrong" role="presentation"></div>
+    </div>
+
+    <div id="chart-container">
+      <canvas id="scoreChart" width="800" height="300"></canvas>
+    </div>
+  </div>
+
+  <script type="module">
+    import { startRound } from "/static/round.js";
+    import { setupButtons } from "/static/button.js";
+    import { guess } from "/static/score.js";
+    import { startGame, initializeUI } from "/static/state.js";
+    import { showOverlay } from "/static/overlay.js";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setupButtons({
+        onStart: () => { startGame(); startRound(); },
+        onColor: () => guess("color"),
+        onPosition: () => guess("position"),
+        onShape: () => guess("shape"),
+        onNumber: () => guess("number")
+      });
+
+      document.getElementById("stats-btn").addEventListener("click", showOverlay);
+
+      // Initialize UI only. Do not auto-start; user should click Start.
+      initializeUI();
+    });
+  </script>
+  <script type="module" src="/static/chart.js"></script>
+  
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <a href="https://github.com/oib/bythepowerofmemory2" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <span class="footer-icon">🐙</span>
+        <span class="footer-text">View on GitHub</span>
+      </a>
+      <a href="https://games.orangeicebear.at" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <span class="footer-icon">🎮</span>
+        <span class="footer-text">More Games</span>
+      </a>
+      <a href="https://bubuit.net" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <span class="footer-icon">🌐</span>
+        <span class="footer-text">bubuit.net</span>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
+

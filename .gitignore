@@ -18,3 +18,4 @@ credentials.txt
 # node (if any game adds a frontend build later)
 node_modules/
 dist/
+game.db

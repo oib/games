@@ -20,7 +20,7 @@ GAMES = {
     "emojitrail.orangeicebear.at":         ("emojitrail",         "emojitrail",         "main:app"),
     "nummatch.orangeicebear.at":           ("nummatch",           "nummatch",           "main:app"),
     "wordcraze.orangeicebear.at":          ("wordcraze",          "wordcraze",          "main:app"),
-    "bythepowerofmemory.orangeicebear.at": ("bythepowerofmemory", "/var/www/bythepowerofmemory", "main:app"),
+    "bythepowerofmemory.orangeicebear.at": ("bythepowerofmemory", "bythepowerofmemory", "main:app"),
     "minitactix.orangeicebear.at":         ("minitactix",         "minitactix",         "main:app"),
     "emojiriddle.orangeicebear.at":        ("emojiriddle",        "emojiriddle",        "main:app"),
     "trisolve.orangeicebear.at":           ("trisolve",           "trisolve",           "main:app"),

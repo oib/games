@@ -16,9 +16,8 @@ dispatcher that serves them all from one process.
   `/srv/games`, service `games-unified.service` (uvicorn :8099).
 - ns2 host nginx `games-migrated` proxies `*.orangeicebear.at` → :8099,
   and serves `games.orangeicebear.at` from `hub/`.
-- `bythepowerofmemory` is intentionally NOT in this repo — it stays a
-  separate checkout at `/var/www/bythepowerofmemory` and is still routed
-  by the dispatcher.
+- `bythepowerofmemory` lives in this repo too (`games/bythepowerofmemory`);
+  its runtime `game.db` is gitignored state, copied into place on deploy.
 
 ## Updating a game
 
