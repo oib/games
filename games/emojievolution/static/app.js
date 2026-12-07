@@ -134,9 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const result = await checkWithOllama(sequence, currentLanguage);
-            feedback.innerHTML = result
+            const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            feedback.innerHTML = esc(result)
                 .split("\n")
-                .map(line => `${line}`)
                 .join("<br>");
             
             // Add celebration confetti

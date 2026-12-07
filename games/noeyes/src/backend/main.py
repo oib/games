@@ -121,13 +121,11 @@ def generate_festival_speech(text: str, lang: str = "de") -> bytes:
             temp_audio_path = temp_audio.name
         
         try:
-            # Use espeak-ng with language-specific settings
-            if lang == "de":
-                cmd = f'espeak-ng -v de "{text_to_speak}" -w {temp_audio_path}'
-            else:
-                cmd = f'espeak-ng -v en "{text_to_speak}" -w {temp_audio_path}'
-            
-            result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+            # Use espeak-ng with language-specific settings (list form — no shell interpolation)
+            result = subprocess.run(
+                ['espeak-ng', '-v', lang, text_to_speak, '-w', temp_audio_path],
+                capture_output=True, text=True
+            )
             
             if result.returncode == 0 and os.path.exists(temp_audio_path):
                 # Read the generated WAV file

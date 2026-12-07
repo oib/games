@@ -4,7 +4,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+psycopg2://bythepowerofmemory:REDACTED-PASSWORD@localhost/bythepowerofmemory")
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL not set (see /etc/games-secrets.env)")
 
 engine = create_engine(DATABASE_URL, echo=False)
 

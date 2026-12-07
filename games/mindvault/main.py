@@ -78,6 +78,8 @@ def update_highscores(username, round_number):
 
 @app.get("/generate/{length}")
 async def generate_credentials(length: int):
+    if length < 1 or length > 64:
+        return JSONResponse({"error": "length must be 1-64"}, status_code=400)
     chars = string.ascii_lowercase + string.digits
     username = ''.join(random.choice(chars) for _ in range(length))
     password = ''.join(random.choice(chars) for _ in range(length))
