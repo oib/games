@@ -1,0 +1,54 @@
+// ollama.js – OpenAI-kompatibler API-Aufruf für Open-WebUI
+// This is a template file - copy to ollama.js and configure your settings
+
+export async function checkWithOllama(sequence) {
+    const prompt = sequence.join(" ");
+
+    try {
+        // Use environment variables or local configuration
+        const apiUrl = process.env.OPENWEBUI_API_URL || "http://localhost:11434/api/generate";
+        const apiKey = process.env.OPENWEBUI_API_KEY || null; // No key needed for local Ollama
+        const model = process.env.OPENWEBUI_MODEL || "llama2";
+
+        const headers = {
+            "Content-Type": "application/json"
+        };
+
+        // Add authorization header only if API key is provided
+        if (apiKey) {
+            headers["Authorization"] = `Bearer ${apiKey}`;
+        }
+
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify({
+                model: model,
+                prompt: `Du bist ein Emoji-Detektiv für Kinder. Bewerte jedes Emoji in genau einer Zeile im Format: Position X: ✅ oder ❌ Emoji – einfache, freundliche Begründung.\n\nEmoji-Sequenz: ${prompt}`,
+                stream: false
+            })
+        });
+
+        if (!response.ok) {
+            console.error("Ollama API Error:", response.status);
+            return "(Fehler beim LLM-Request)";
+        }
+
+        const data = await response.json();
+        
+        // Handle different response formats
+        if (data.choices && data.choices[0]) {
+            // OpenAI-compatible format
+            return data.choices[0].message?.content?.trim() || "(keine Antwort vom Modell)";
+        } else if (data.response) {
+            // Ollama native format
+            return data.response.trim() || "(keine Antwort vom Modell)";
+        } else {
+            return "(Unerwartetes Antwortformat)";
+        }
+
+    } catch (error) {
+        console.error("LLM-Request fehlgeschlagen:", error);
+        return "(Verbindungsfehler mit Ollama)";
+    }
+}

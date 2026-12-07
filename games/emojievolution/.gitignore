@@ -1,0 +1,69 @@
+# Bytecode-Dateien
+__pycache__/
+*.py[cod]
+
+# Virtuelle Umgebungen
+.venv/
+venv/
+
+# Betriebssystem-Dateien
+.DS_Store
+Thumbs.db
+
+# Logfiles und Dumps
+*.log
+*.bak
+*.swp
+*.tmp
+
+# IDEs und Editoren
+.vscode/
+.idea/
+
+# Credentials and secrets
+.env
+.env.local
+.env.production
+.env.staging
+*.key
+*.pem
+config/secrets/
+credentials/
+
+# API Keys and tokens
+api_keys.txt
+secrets.txt
+
+# Ollama models (if stored locally)
+ollama_models/
+
+# Backup files
+*.backup
+*.bak
+
+# Temporary files
+temp/
+tmp/
+
+# IDE/Editor specific files (exclude from GitHub)
+.windsurf/
+.snapshots/
+.vscode/settings.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+
+# OS generated files
+.DS_Store?
+ehthumbs.db
+Icon?
+Thumbs.db
+
+# Folder config file
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/

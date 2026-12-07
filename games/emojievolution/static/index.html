@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Evolution - Create Magical Stories with Emojis!</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Emoji Evolution</h1>
+        <p>Create magical stories with emojis!</p>
+        
+        <!-- Language Toggle -->
+        <div class="language-toggle">
+            <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+            <button class="lang-btn" data-lang="de">🇩🇪 DE</button>
+            <button class="lang-btn" data-lang="es">🇪🇸 ES</button>
+            <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+        </div>
+        
+        <h2>Story Area</h2>
+        <div id="puzzle-area">
+            <div class="emoji-slot" data-slot="0"></div>
+            <div class="emoji-slot" data-slot="1"></div>
+            <div class="emoji-slot" data-slot="2"></div>
+            <div class="emoji-slot" data-slot="3"></div>
+            <div class="emoji-slot" data-slot="4"></div>
+        </div>
+        
+        <div class="button-group">
+            <button id="submit-btn">Generate Story</button>
+            <button id="reset-btn" class="secondary-button">Reset</button>
+        </div>
+        
+        <div id="emoji-bank"></div>
+        
+        <div id="feedback"></div>
+    </div>
+    
+    <!-- Footer Section -->
+    <footer class="game-footer">
+        <div class="footer-content">
+            <a href="https://github.com/oib/emojievolution" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <span class="footer-icon">🐙</span>
+                <span class="footer-text">View on GitHub</span>
+            </a>
+            <a href="https://games.orangeicebear.at" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <span class="footer-icon">🎮</span>
+                <span class="footer-text">More Games</span>
+            </a>
+            <a href="https://bubuit.net" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <span class="footer-icon">🌐</span>
+                <span class="footer-text">bubuit.net</span>
+            </a>
+        </div>
+    </footer>
+    
+    <script type="module" src="/static/app.js"></script>
+</body>
+</html>
