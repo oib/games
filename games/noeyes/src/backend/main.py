@@ -149,37 +149,13 @@ def generate_festival_speech(text: str, lang: str = "de") -> bytes:
 def check_festival_available() -> bool:
     """Check if espeak-ng is installed and working."""
     try:
-        # Log to file for debugging
-        with open('/tmp/festival_debug.log', 'w') as f:
-            f.write(f"Current PATH: {os.environ.get('PATH', 'PATH not set')}\n")
-            
-            # Check if espeak-ng binary exists
-            result = subprocess.run(['which', 'espeak-ng'], capture_output=True, text=True)
-            f.write(f"which espeak-ng result: {result.returncode}, stdout: {result.stdout.strip()}, stderr: {result.stderr.strip()}\n")
-            if result.returncode != 0:
-                f.write("espeak-ng binary not found\n")
-                return False
-                
-            # Test if espeak-ng can actually run
-            test_result = subprocess.run(['espeak-ng', '--version'], 
-                                      capture_output=True, text=True, timeout=10)
-            
-            f.write(f"espeak-ng version test result: {test_result.returncode}, stdout: {test_result.stdout.strip()}, stderr: {test_result.stderr.strip()}\n")
-            
-            if test_result.returncode == 0:
-                f.write("espeak-ng is available and working\n")
-                return True
-            else:
-                f.write(f"espeak-ng test failed: {test_result.stderr}")
-                return False
-        
-    except subprocess.TimeoutExpired:
-        with open('/tmp/festival_debug.log', 'w') as f:
-            f.write("espeak-ng test timed out\n")
-        return False
-    except Exception as e:
-        with open('/tmp/festival_debug.log', 'w') as f:
-            f.write(f"Error checking espeak-ng: {e}\n")
+        result = subprocess.run(['which', 'espeak-ng'], capture_output=True, text=True)
+        if result.returncode != 0:
+            return False
+        test_result = subprocess.run(['espeak-ng', '--version'],
+                                  capture_output=True, text=True, timeout=10)
+        return test_result.returncode == 0
+    except Exception:
         return False
 
 # Get the absolute path to the frontend directory

@@ -40,41 +40,6 @@ async def api_status():
         "env_loaded": bool(os.getenv("OPENWEBUI_API_KEY")),
     })
 
-@app.get("/api/test-connection")
-async def test_connection():
-    """Test network connectivity to external API"""
-    try:
-        # Test DNS resolution
-        host = "REDACTED-INTERNAL-IP"
-        port = 8080
-        
-        # Test TCP connection to OpenWebUI
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(5)
-        result = sock.connect_ex((host, port))
-        sock.close()
-        
-        if result == 0:
-            # Test HTTP connection
-            async with httpx.AsyncClient(timeout=60.0) as client:
-                response = await client.get(f"http://{host}:{port}/api/config")
-                return JSONResponse({
-                    "tcp_connection": f"Successfully connected to {host}:{port}",
-                    "http_response": f"Status: {response.status_code}" if response.status_code else "Failed",
-                    "status": "ok"
-                })
-        else:
-            return JSONResponse({
-                "error": f"TCP connection failed to {host}:{port}",
-                "status": "tcp_error"
-            })
-            
-    except Exception as e:
-        return JSONResponse({
-            "error": f"Connection test failed: {str(e)}",
-            "status": "error"
-        })
-
 @app.post("/api/check-puzzle")
 async def check_puzzle(submission: PuzzleSubmission):
     # Server-side logic is now obsolete (replaced by LLM check in frontend)
