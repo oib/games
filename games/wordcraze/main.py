@@ -42,7 +42,7 @@ def getWordsFromOllama():
         logger.error("OPENWEBUI_API_KEY not configured")
         return []
     try:
-        url = f"{OPENWEBUI_API_URL}/api/chat/completions"
+        url = f"{OPENWEBUI_API_URL}/v1/chat/completions"
         headers = {"Authorization": f"Bearer {OPENWEBUI_API_KEY}"}
         body = {
             "model": OPENWEBUI_MODEL,
@@ -89,7 +89,7 @@ def start_game():
 
     try:
         desc_req = requests.post(
-            f"{OPENWEBUI_API_URL}/api/chat/completions",
+            f"{OPENWEBUI_API_URL}/v1/chat/completions",
             headers={"Authorization": f"Bearer {OPENWEBUI_API_KEY}"},
             json={
                 "model": OPENWEBUI_MODEL,

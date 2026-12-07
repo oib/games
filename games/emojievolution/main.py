@@ -149,7 +149,7 @@ async def llm_check(submission: PuzzleSubmission):
     try:
         async with httpx.AsyncClient(timeout=60.0) as client:
             response = await client.post(
-                f"{settings.openwebui_api_url}/api/chat/completions",
+                f"{settings.openwebui_api_url}/v1/chat/completions",
                 headers={
                     "Content-Type": "application/json",
                     "Authorization": f"Bearer {settings.openwebui_api_key}"
