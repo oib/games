@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noeyes - Trainer</title>
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+    <!-- Menu Screen -->
+    <div id="menu">
+        <h1 class="menu-title">noeyes</h1>
+        
+        <!-- Language Selection -->
+        <div class="language-selection">
+            <div class="language-buttons">
+                <button class="lang-btn active" data-lang="de">Deutsch</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+        </div>
+        
+        <!-- Color Selection -->
+        <div class="color-selection">
+            <h3 data-i18n="select-colors">Wähle Farben (mindestens 2):</h3>
+            <div class="color-tiles" id="colorTiles">
+                <div class="color-tile" data-color="rot" style="background-color: #FF0000;">
+                    <span class="color-name" data-i18n="color-red">Rot</span>
+                    <div class="checkmark">✓</div>
+                </div>
+                <div class="color-tile" data-color="gelb" style="background-color: #FFFF00;">
+                    <span class="color-name" data-i18n="color-yellow">Gelb</span>
+                    <div class="checkmark">✓</div>
+                </div>
+                <div class="color-tile" data-color="blau" style="background-color: #0000FF;">
+                    <span class="color-name" data-i18n="color-blue">Blau</span>
+                    <div class="checkmark">✓</div>
+                </div>
+                <div class="color-tile" data-color="grün" style="background-color: #00FF00;">
+                    <span class="color-name" data-i18n="color-green">Grün</span>
+                    <div class="checkmark">✓</div>
+                </div>
+                <div class="color-tile" data-color="orange" style="background-color: #FFA500;">
+                    <span class="color-name" data-i18n="color-orange">Orange</span>
+                    <div class="checkmark">✓</div>
+                </div>
+                <div class="color-tile" data-color="pink" style="background-color: #FFC0CB;">
+                    <span class="color-name" data-i18n="color-pink">Pink</span>
+                    <div class="checkmark">✓</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-buttons">
+            <button class="menu-btn" id="startBtn" onclick="startGame()" disabled data-i18n="start-game">Start Game</button>
+            <button class="menu-btn test-btn" onclick="testSpeechQuality()" data-i18n="test-speech">Test Speech</button>
+        </div>
+        <div style="margin-top: 2rem; opacity: 0.7;">
+            <p data-i18n="press-esc">Drücke ESC zum Zurückkehren zum Menü</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                <a href="https://github.com/oib/noeyes" target="_blank" style="color: white; text-decoration: underline;">GitHub</a> | 
+                <a href="https://bubuit.net" target="_blank" style="color: white; text-decoration: underline;">bubuit.net</a>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Game Screen -->
+    <div id="game">
+        <div id="colorCanvas"></div>
+        <div class="game-info">
+            <div data-i18n="color">Farbe:</div> <span id="currentColor">-</span>
+        </div>
+        <div class="controls-hint">
+            <div data-i18n="space-hint">SPACE - Nächste Farbe / Farbe ansagen</div>
+            <div data-i18n="esc-hint">ESC - Zurück zum Menü</div>
+        </div>
+    </div>
+    
+    <script src="static/game.js"></script>
+</body>
+</html>

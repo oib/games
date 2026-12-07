@@ -1,0 +1,96 @@
+import tkinter as tk
+import random
+import subprocess
+
+# Farben definieren
+farben = {
+    "rot": "#FF0000",
+    "gelb": "#FFFF00",
+    "blau": "#0000FF",
+    "grün": "#00FF00"
+}
+
+letzte_farbe = None
+
+
+def spreche(text):
+    """Sprachausgabe mit espeak."""
+    subprocess.run(["espeak", "-v", "de", text])
+
+
+def neue_farbe():
+    """Wählt eine neue Farbe aus, die NICHT der letzten entspricht."""
+    global letzte_farbe
+
+    farbnamen = list(farben.keys())
+    if letzte_farbe in farbnamen:
+        farbnamen.remove(letzte_farbe)
+
+    name = random.choice(farbnamen)
+    letzte_farbe = name
+    return name, farben[name]
+
+
+def taste_gedrueckt(event=None):
+    """Wenn Space oder Enter gedrückt wird → Farbe ansagen → warten → neue Farbe."""
+    global aktuelle_farbe_name
+
+    # 1. Farbe ansagen
+    spreche(aktuelle_farbe_name)
+
+    # 2. 3 Sekunden warten, dann neue Farbe
+    root.after(3000, neue_runde)
+
+
+def neue_runde():
+    """Neue Farbe anzeigen → kurze Pause → 'Farbe liegt' ansagen."""
+    global aktuelle_farbe_name, aktuelle_farbe_hex
+
+    # Neue Farbe bestimmen
+    aktuelle_farbe_name, aktuelle_farbe_hex = neue_farbe()
+
+    # Farbe sofort anzeigen
+    canvas.config(bg=aktuelle_farbe_hex)
+
+    # Etwas warten, dann Ansage
+    root.after(500, lambda: spreche("Farbe liegt"))
+
+
+def setup_gui():
+    global canvas
+
+    root = tk.Tk()
+    root.title("Sehen ohne Augen – Trainer 3.1")
+    root.attributes("-fullscreen", True)
+
+    # ESC zum Beenden
+    root.bind("<Escape>", lambda e: root.destroy())
+
+    # Space Taste
+    root.bind("<space>", taste_gedrueckt)
+
+    # Eingabetaste
+    root.bind("<Return>", taste_gedrueckt)
+
+    # Enter vom Nummernblock
+    root.bind("<KP_Enter>", taste_gedrueckt)
+
+    # Farbfläche
+    canvas = tk.Canvas(root, bg="black")
+    canvas.pack(fill="both", expand=True)
+
+    return root
+
+
+# GUI erstellen
+root = setup_gui()
+
+# Erste Farbe sofort anzeigen
+aktuelle_farbe_name, aktuelle_farbe_hex = neue_farbe()
+canvas.config(bg=aktuelle_farbe_hex)
+
+# Jetzt erst kurz warten → dann ansagen
+root.after(500, lambda: spreche("Farbe liegt"))
+
+root.mainloop()
+
