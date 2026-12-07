@@ -16,12 +16,15 @@ BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
 
 # === App Initialization ===
-app = FastAPI()
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+from contextlib import asynccontextmanager
 
-@app.on_event("startup")
-def on_startup():
+@asynccontextmanager
+async def lifespan(app):
     init_db()
+    yield
+
+app = FastAPI(lifespan=lifespan)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 # === API Routes ===
 import os
@@ -81,14 +84,6 @@ def get_daily_player_averages():
     except Exception as e:
         logging.error(f"Failed to get stats: {e}")
         return JSONResponse(content={})
-
-@app.post("/api/log")
-async def write_log(request: Request):
-    data = await request.json()
-    msg = data.get("message", "[no message]")
-    timestamp = data.get("timestamp", "")
-    logging.info(f"{timestamp} - {msg}")
-    return {"status": "ok"}
 
 # === Static File Routes ===
 @app.get("/")

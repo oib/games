@@ -102,6 +102,9 @@ async def generate(request: Request):
 
 @app.websocket("/ws/{room_id}/{player_id}")
 async def websocket_endpoint(websocket: WebSocket, room_id: str, player_id: str):
+    if len(room_id) > 64 or len(player_id) > 64:
+        await websocket.close(code=1008)
+        return
     await manager.connect(websocket, player_id, room_id)
     
     # Send current room state to new player

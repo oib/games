@@ -7,7 +7,14 @@ import logging
 # Disable uvicorn access logging
 logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
 
-app = FastAPI()
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app):
+    threading.Thread(target=change_number, daemon=True).start()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 # Serve static and HTML files
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -39,10 +46,6 @@ def change_number():
             new_num = random.choice([x for x in range(10) if x != old_num])
             GRID[idx] = new_num
         time.sleep(get_interval())
-
-@app.on_event("startup")
-def startup_event():
-    threading.Thread(target=change_number, daemon=True).start()
 
 @app.get("/", response_class=HTMLResponse)
 def index():
