@@ -19,6 +19,13 @@ dispatcher that serves them all from one process.
 - `bythepowerofmemory` lives in this repo too (`games/bythepowerofmemory`);
   its runtime `game.db` is gitignored state, copied into place on deploy.
 
+## Dependencies
+
+One shared venv for all games: `server/requirements.txt` (frozen from the
+production venv). Per-game requirements.txt files were removed — if a game
+gains a new dependency, add it there and rebuild `server/venv` on the
+container.
+
 ## Updating a game
 
 ```
